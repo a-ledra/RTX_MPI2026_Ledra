@@ -82,10 +82,6 @@ The dotted vertical line marks one word (0.1 s).
 * **Longer than about one word:** a fade that covers a whole word flips every chip without changing its Walsh score. The drift goes to 0 and both decoders reach about 98–100%.
 * **The bias-corrected decoder is never worse than the normal one** at any fade length.
 
-
-* **Top: each codeword's fraction correct against fade length.** The top word, 151, is always right because nothing sits above it. Words 108, 127 and 141 do better than the rest because the gaps above them are 19, 14 and 10. The evenly spaced words from 0 to 99 (a gap of 9 above each) fail together.
-* **Bottom: sent word against decoded word at 2 ms fades.** Almost every error is the next codeword *up*, never down. Fading pushes the Walsh score upward, so a word is protected by the gap above it, not by the codebook's min distance. This is what the bias-corrected decoder on the `bias-decoder` branch tries to solve.
-
 * ## Graph 2: per-codebook heat maps, normal vs. bias-corrected
 
 ![Heat maps, normal vs bias-corrected](figures/bias_heatmaps.png)
