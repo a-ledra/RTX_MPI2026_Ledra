@@ -41,5 +41,5 @@ The groups also recover at different fade lengths: about 20 ms, about 60 ms and 
 ![CB1 heat maps](heatmap_CB1_maxgap_m3dB.png)
 
 * **Top: each codeword's fraction correct against fade length.** The top word, 151, is always right because nothing sits above it. Words 108, 127 and 141 do better than the rest because the gaps above them are 19, 14 and 10. The evenly spaced words from 0 to 99 (a gap of 9 above each) fail together.
-* **Bottom: sent word against decoded word at 2 ms fades.** Almost every error is the next codeword *up*, never down. Fading pushes the Walsh score upward, so a word is protected by the gap above it, not by the codebook's min distance. This is what the bias-corrected decoder on the `bias-decoder` branch exploits.
+* **Bottom: sent word against decoded word at 2 ms fades.** Almost every error is the next codeword *up*, never down. Fading pushes the Walsh score upward, so a word is protected by the gap above it, not by the codebook's min distance. This is what the bias-corrected decoder looks to solve.
 
