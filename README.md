@@ -100,6 +100,6 @@ Each row is one codebook, labelled with its minimum distance d, and each column 
 
 ## Reproducing
 
-1. Run `fade_multi_codebooks.m` from the `multi-codebook-fading` branch. It saves `fade_multi_codebooks.mat`.
-2. Run `fade_bias_decoder.m` in the same folder. It prints the table above and writes `figures/bias_heatmaps.pdf` and `figures/bias_average.pdf`.
+1. Run `fade_multi_codebooks.m`. It saves `fade_multi_codebooks.mat`.
+2. Run `fade_bias_decoder.m`. It prints the table above and writes `figures/bias_heatmaps.pdf` and `figures/bias_average.pdf`.
 
