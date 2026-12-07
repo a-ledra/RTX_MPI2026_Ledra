@@ -60,7 +60,7 @@ In both, a tie counts as an error.
 
 ## Graph 1: average fraction correct and drift vs. fade length
 
-![Average fraction correct and drift](figures/bias_average.png)
+![Average fraction correct and drift](bias_average.png)
 
 This graph plots, against fade length (log scale):
 * the fraction of words decoded correctly, averaged over the 7 codebooks, for the normal decoder (dashed) and the bias-corrected decoder (solid), on the left axis;
