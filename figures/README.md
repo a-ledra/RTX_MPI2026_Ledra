@@ -24,3 +24,22 @@ These use Max-Gap Forward, with one line per codebook.
 * **A higher SNR gives more codebooks and wider spacing,** with 9 codebooks and d up to 11 at 0 and 3 dB. The short-fade floor only rises from about 0.40 to about 0.44, though.
 * **Min distance doesn't predict the ranking.** At 3 dB, for example, CB6 (d = 5) is at about 0.14 while CB7 (d = 5) is at about 0.33.
 * **At 0 dB, the d = 1 codebook levels off at about 0.93 even for long fades.** A fade edge inside a word shifts its score by 1, which is enough to break a codebook whose words are only 1 apart.
+
+* ## Heat map: codebook × fade length (−3 dB, Max-Gap Forward)
+
+![Codebook heat map](heatmap_codebooks_maxgap_m3dB.png)
+
+This shows the same data as the −3 dB line plot, as a heat map. The codebooks fall into three groups under short fades:
+* CB1, CB2 and CB5 at about 0.4;
+* CB3, CB4 and CB7 at about 0.15–0.2;
+* CB6 at about 0.1.
+
+The groups also recover at different fade lengths: about 20 ms, about 60 ms and about 0.3 s.
+
+## Heat maps for CB1: per word, and where each word ends up
+
+![CB1 heat maps](heatmap_CB1_maxgap_m3dB.png)
+
+* **Top: each codeword's fraction correct against fade length.** The top word, 151, is always right because nothing sits above it. Words 108, 127 and 141 do better than the rest because the gaps above them are 19, 14 and 10. The evenly spaced words from 0 to 99 (a gap of 9 above each) fail together.
+* **Bottom: sent word against decoded word at 2 ms fades.** Almost every error is the next codeword *up*, never down. Fading pushes the Walsh score upward, so a word is protected by the gap above it, not by the codebook's min distance. This is what the bias-corrected decoder on the `bias-decoder` branch exploits.
+
