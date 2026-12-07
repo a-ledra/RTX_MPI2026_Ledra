@@ -3,7 +3,7 @@
 These are MATLAB figures from `fade_multi_codebooks.m` and `fade_one_codebook.m`. Unless a figure says otherwise, the settings are n = 512, ω_w = 10 Hz, ω_a = 512 Hz, 50 AWGN runs, a 20 ms gap between fades and 500 fading runs per point.
 
 
-The fading uses Dr. Edwards' two-state Markov chain from `daefadeplot.mlx`. Received words are decoded to the codeword with the nearest Walsh score. These are the normal-decoder results; for the bias-corrected decoder, see the `bias-decoder` branch. Any values quoted below were read by eye from the plots.
+The fading uses Dr. Edwards' two-state Markov chain from `daefadeplot.mlx`. Received words are decoded to the codeword with the nearest Walsh score. These are the normal-decoder results; for the bias-decoder, see below.
 
 ## Codebooks picked from the faithful set (−3 dB, Max-Gap Forward)
 
