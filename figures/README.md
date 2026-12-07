@@ -40,6 +40,35 @@ The groups also recover at different fade lengths: about 20 ms, about 60 ms and 
 
 ![CB1 heat maps](heatmap_CB1_maxgap_m3dB.png)
 
+
+# Bias-corrected decoding under fading
+
+Results from `fade_bias_decoder.m`, run on 2026-11-20. It uses the 7 disjoint Max-Gap Forward codebooks saved by `fade_multi_codebooks.m` at r = −3 dB, with n = 512, ω_w = 10 Hz, ω_a = 512 Hz and 50 AWGN runs.
+
+**Fading model.** This is Dr. Edwards' two-state Markov chain from `daefadeplot.mlx`. The 16 words of a codebook are sent back to back, and chips are flipped in bursts.
+* **T_fade** is the average length of a fade. It's swept from one chip (0.2 ms) to 10 s.
+* **T_gap** is the average time between fades, held at 20 ms.
+* Each point uses 200 calibration runs and 500 test runs.
+
+**The two decoders.**
+* **Normal:** picks the codeword whose Walsh score is closest to the received score.
+* **Bias-corrected:** picks the codeword whose *calibrated centre* is closest. The centre is the average received score of that codeword after fading, measured beforehand from separate calibration runs.
+
+In both, a tie counts as an error.
+
+**Why a correction is needed.** A short burst inside a word adds sign changes far more often than it removes them. Fading therefore pushes every word's Walsh score upward, and the normal decoder mistakes it for the next codeword above. The drift is predictable, so it can be measured and subtracted.
+
+## Graph 1: average fraction correct and drift vs. fade length
+
+![Average fraction correct and drift](figures/bias_average.png)
+
+This graph plots, against fade length (log scale):
+* the fraction of words decoded correctly, averaged over the 7 codebooks, for the normal decoder (dashed) and the bias-corrected decoder (solid), on the left axis;
+* the mean upward drift of the received Walsh score (dotted orange), on the right axis.
+
+The dotted vertical line marks one word (0.1 s).
+
+
 * **Top: each codeword's fraction correct against fade length.** The top word, 151, is always right because nothing sits above it. Words 108, 127 and 141 do better than the rest because the gaps above them are 19, 14 and 10. The evenly spaced words from 0 to 99 (a gap of 9 above each) fail together.
 * **Bottom: sent word against decoded word at 2 ms fades.** Almost every error is the next codeword *up*, never down. Fading pushes the Walsh score upward, so a word is protected by the gap above it, not by the codebook's min distance. This is what the bias-corrected decoder on the `bias-decoder` branch tries to solve.
 
