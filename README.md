@@ -13,6 +13,14 @@ This shows 7 disjoint 16-word codebooks taken from the roughly 120-row faithful 
 
 ## Fraction correct vs. fade length
 
+**Fading.** Same two-state Markov burst model as Dr. Edwards'
+`daefadeplot.mlx`. It is written in time rather than probability:
+
+- `T_chip = 1/(n*omegaw)` is about 0.2 ms; one word lasts 0.1 s.
+- `T_fade = T_chip/(1 - P_e)` is the average length of one fade.
+- `T_gap = T_chip/(1 - P_c)` is the average time between fades.
+- `P_c = P_e = 0.99` is 20 ms.
+
 | −3 dB | 0 dB | 3 dB |
 |---|---|---|
 | ![−3 dB](figures/fade_length_maxgap_m3dB.png) | ![0 dB](figures/fade_length_maxgap_0dB.png) | ![3 dB](figures/fade_length_maxgap_3dB.png) |
