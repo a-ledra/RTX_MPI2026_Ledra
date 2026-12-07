@@ -7,7 +7,7 @@ The fading uses Dr. Edwards' two-state Markov chain from `daefadeplot.mlx`. Rece
 
 ## Codebooks picked from the faithful set (−3 dB, Max-Gap Forward)
 
-![Codebooks](codebooks_maxgap_m3dB.png)
+![Codebooks](figures/codebooks_maxgap_m3dB.png)
 
 This shows 7 disjoint 16-word codebooks taken from the roughly 120-row faithful set. CB1 and CB2 use the sparse high rows (about 128 to 160) and are the most widely spaced, with d = 9. The later codebooks are built from leftover rows: CB6 and CB7 crowd into rows 85 to 112, where d = 3.
 
@@ -15,7 +15,7 @@ This shows 7 disjoint 16-word codebooks taken from the roughly 120-row faithful 
 
 | −3 dB | 0 dB | 3 dB |
 |---|---|---|
-| ![−3 dB](fade_length_maxgap_m3dB.png) | ![0 dB](fade_length_maxgap_0dB.png) | ![3 dB](fade_length_maxgap_3dB.png) |
+| ![−3 dB](figures/fade_length_maxgap_m3dB.png) | ![0 dB](figures/fade_length_maxgap_0dB.png) | ![3 dB](figures/fade_length_maxgap_3dB.png) |
 
 These use Max-Gap Forward, with one line per codebook.
 * **Fades shorter than about 2 ms give a flat floor** of 10–45% correct. Each word takes about 5 bursts, and each burst shifts its Walsh score by about 2.
@@ -27,7 +27,7 @@ These use Max-Gap Forward, with one line per codebook.
 
 * ## Heat map: codebook × fade length (−3 dB, Max-Gap Forward)
 
-![Codebook heat map](heatmap_codebooks_maxgap_m3dB.png)
+![Codebook heat map](figures/heatmap_codebooks_maxgap_m3dB.png)
 
 This shows the same data as the −3 dB line plot, as a heat map. The codebooks fall into three groups under short fades:
 * CB1, CB2 and CB5 at about 0.4;
@@ -38,7 +38,7 @@ The groups also recover at different fade lengths: about 20 ms, about 60 ms and 
 
 ## Heat maps for CB1: per word, and where each word ends up
 
-![CB1 heat maps](heatmap_CB1_maxgap_m3dB.png)
+![CB1 heat maps](figures/heatmap_CB1_maxgap_m3dB.png)
 
 
 # Bias-corrected decoding under fading
