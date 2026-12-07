@@ -67,7 +67,7 @@ In both, a tie counts as an error.
 
 **Why a correction is needed.** A short burst inside a word adds sign changes far more often than it removes them. Fading therefore pushes every word's Walsh score upward, and the normal decoder mistakes it for the next codeword above. The drift is predictable, so it can be measured and subtracted.
 
-## Graph 1: average fraction correct and drift vs. fade length
+## Average fraction correct and drift vs. fade length
 
 ![Average fraction correct and drift](figures/bias_average.png)
 
@@ -83,7 +83,7 @@ The dotted vertical line marks one word (0.1 s).
 * **Longer than about one word:** a fade that covers a whole word flips every chip without changing its Walsh score. The drift goes to 0 and both decoders reach about 98–100%.
 * **The bias-corrected decoder is never worse than the normal one** at any fade length.
 
-* ## Graph 2: per-codebook heat maps, normal vs. bias-corrected
+## Per-codebook heat maps, normal vs. bias-corrected
 
 ![Heat maps, normal vs bias-corrected](figures/bias_heatmaps.png)
 
