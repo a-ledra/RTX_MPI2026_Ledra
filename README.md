@@ -63,6 +63,18 @@ All files need to be in the same folder (or on the MATLAB path).
    info.methods, info.scores, info.rangeBestAlgorithm
    ```
 
+## Outputs
+
+- Printed for every SNR and condition: the number of codebooks in the
+  mixed pick, how many are usable, and the best single algorithm.
+- Printed tables: usable codebooks and best algorithm for every SNR x
+  condition, and the best algorithm for every SNR range.
+- Figures: usable codebooks over the fading grid for each SNR, and usable
+  codebooks per algorithm per SNR range.
+- `preprocess_lookup.mat`: `LUT(snr, condition)` with `.codebooks` (best
+  first), `.methods`, `.scores`, `.mindist`, `.perAlg`; plus `bestAlg`,
+  `usable`, `rangeBest`, `rangeUsable`.
+
 
 ## Method
 
